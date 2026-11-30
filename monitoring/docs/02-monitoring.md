@@ -17,3 +17,12 @@ process_resident_memory_bytes{job="epf-app"} :
 
 up : 
 #Indique l'état de disponibilité de chaque cible surveillée par Prometheus (1 si la collecte des métriques réussit et que le service est joignable, 0 s'il est inaccessible).
+
+
+Requêtes personnalisées
+
+sum(http_requests_total{route="/health"}) : 
+#Calcule le nombre total brut de requêtes reçues uniquement sur la route /health depuis le démarrage du service (sans rate() car il ne s'agit pas d'un débit par seconde).
+
+sum(rate(http_request_duration_seconds_sum[1m])) / sum(rate(http_request_duration_seconds_count[1m])) : 
+#Calcule la latence moyenne des requêtes HTTP (en secondes) sur la dernière minute en divisant la somme des durées par le nombre total de requêtes.
